@@ -884,6 +884,7 @@ migraProgressioneG4();
 migraViaFresco();
 migraPiattiRotazione();
 migraOlioAvena();
+correggiPastiSenzaOlio();
 reconcileExdbShape();
 function loadDB(){
   try{
@@ -1685,6 +1686,38 @@ function migraOlioAvena(){
   }
   DB.olioAvena = true;
   saveDB();
+}
+/* 22 novembre 2026 — correzione retroattiva dei pasti mangiati senza olio.
+   L'olio e' finito intorno al 10/11 e per tredici giorni tacchino e fiocchi sono stati
+   mangiati senza, mentre il tracker contava i macro del piatto con l'olio gia' dentro:
+   90 kcal di troppo sul tacchino, 45 sui fiocchi. Il tonno NON si tocca — quello che Simone
+   compra e' gia' all'olio d'oliva, lo scola e il piatto resta corretto a 307.
+
+   Intervallo chiuso: dal 23/11 l'olio rientra e i piatti tornano quelli di sempre.
+   Nessun flag one-shot di proposito: la correzione e' idempotente e rigira a ogni avvio,
+   cosi' sistema anche i pasti di quelle date registrati DOPO l'aggiornamento.
+   Fuori dall'intervallo non tocca niente. */
+function correggiPastiSenzaOlio(){
+  /* costanti DENTRO la funzione: viene chiamata in cima al file, dove una const
+     dichiarata quaggiu' sarebbe ancora nella temporal dead zone. */
+  const SENZA_OLIO_DA = "2026-11-10", SENZA_OLIO_A = "2026-11-22";
+  const PIATTI_SENZA_OLIO = {
+    "tacchino e patate":        {kcal:292, pro:37.5, carb:27,   fat:2.9},
+    "fiocchi di latte e farro": {kcal:363, pro:27.2, carb:44.8, fat:8.2}
+  };
+  let n = 0;
+  Object.keys(DB.meals||{}).forEach(d=>{
+    if(d < SENZA_OLIO_DA || d > SENZA_OLIO_A) return;
+    (DB.meals[d]||[]).forEach(m=>{
+      const v = PIATTI_SENZA_OLIO[String(m.name||"").toLowerCase()];
+      if(!v) return;
+      if(m.kcal === v.kcal && m.fat === v.fat) return;   // gia' corretto
+      m.kcal = v.kcal; m.pro = v.pro; m.carb = v.carb; m.fat = v.fat;
+      n++;
+    });
+  });
+  if(n) saveDB();
+  return n;
 }
 function migraPiattiRotazione(){
   if(!Array.isArray(DB.foodLibrary)) return;
