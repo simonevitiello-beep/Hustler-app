@@ -685,7 +685,7 @@ const DEFAULT_PIANO_FISSO = {
   "colazione": [
     {id:"uova3", l:"Uova", unit:"uovo", kcalU:70, proU:7, carbU:0, fatU:5, defaultQty:3, costoU:0.33},
     {id:"banana", l:"Banana fresca", unit:"banana", kcalU:90, proU:1, carbU:23, fatU:0, defaultQty:1, costoU:0.18},
-    {id:"avena-colazione", l:"Avena overnight (100g + 150-200ml latte)", unit:"porzione", kcalU:432, proU:18.2, carbU:69.5, fatU:7.2, defaultQty:1, costoU:0.50},
+    {id:"avena-colazione", l:"Avena overnight (80g + 160ml latte)", unit:"porzione", kcalU:376, proU:16, carbU:55.7, fatU:8.2, defaultQty:1, costoU:0.40},
   ],
   "spuntino-am": [
   ],
@@ -718,9 +718,10 @@ const DEFAULT_DISPENSA = [
   {id:"farro",     nome:"Farro precotto",       unita:"buste",     unitaS:"busta",      perConf:1,    conf:"busta da 125 g",      consumo:0.6, orizzonte:10},
   {id:"yogurt",    nome:"Yogurt greco 0%",      unita:"g",          perConf:1000, conf:"vaschetta da 1 kg",   consumo:200, orizzonte:10},
   {id:"segale",    nome:"Pane di segale",       unita:"g",          perConf:500,  conf:"confezione da 500 g", consumo:50,  orizzonte:10},
-  {id:"avena",     nome:"Fiocchi d'avena",      unita:"g",          perConf:500,  conf:"busta da 500 g",      consumo:160, orizzonte:30},
-  {id:"latte",     nome:"Latte senza lattosio", unita:"ml",         perConf:1000, conf:"litro",               consumo:320, orizzonte:30},
+  {id:"avena",     nome:"Fiocchi d'avena",      unita:"g",          perConf:500,  conf:"busta da 500 g",      consumo:140, orizzonte:30},
+  {id:"latte",     nome:"Latte senza lattosio", unita:"ml",         perConf:1000, conf:"litro",               consumo:280, orizzonte:30},
   {id:"mandorle",  nome:"Mandorle",             unita:"g",          perConf:300,  conf:"sacchetto da 300 g",  consumo:20,  orizzonte:30},
+  {id:"olio",      nome:"Olio extravergine",    unita:"ml",         perConf:500,  conf:"bottiglia da 500 ml", consumo:11,  orizzonte:30},
   /* v40 - i deperibili sono entrati qui. Prima andavano a cadenza fissa di 5 giorni senza
      contatore: reggeva finche' i pasti li sceglieva Simone, non piu' con la rotazione.
      Ora si contano come tutto il resto, con soglia 2 invece di 3. */
@@ -743,7 +744,7 @@ const DISTINTA_PASTI = {
 // Quanto consuma UNA unita' di una voce del piano fisso.
 const DISTINTA_FISSO = {
   "uova3":           {uova:1},
-  "avena-colazione": {avena:100, latte:200},
+  "avena-colazione": {avena:80,  latte:160},
   "avena-sera":      {avena:60,  latte:120},
   "custom-7ndt4alq": {segale:100},
   "whey-acqua":      {yogurt:200, mandorle:20},
@@ -882,6 +883,7 @@ migraMela();
 migraProgressioneG4();
 migraViaFresco();
 migraPiattiRotazione();
+migraOlioAvena();
 reconcileExdbShape();
 function loadDB(){
   try{
@@ -1651,6 +1653,39 @@ function toggleRotazione(){
 }
 // I tre piatti della rotazione devono esistere in libreria con i valori giusti:
 // sono il motore del sistema, non piatti occasionali.
+/* 22 novembre 2026 — l'olio torna, l'avena della colazione scende.
+   L'olio era finito il ~15/11 e NON era in dispensa: per questo la lista della spesa non
+   l'ha mai segnalato. E' il bug vero di questa vicenda, e la voce `olio` lo chiude.
+   Pesava 10 g al giorno sulla media della rotazione (10 g sul tacchino, 5 sui fiocchi;
+   il tonno e' gia' all'olio e non ne prende), cioe' 90 kcal/die che il tracker contava
+   senza che finissero nel piatto.
+   Rimetterlo riporta i grassi da 55 a 64 g (0,75 g/kg): sotto i 70 di target, ma sopra la
+   soglia che mette in difficolta' la produzione ormonale. Le 90 kcal che rientrano escono
+   dall'avena della colazione, 100 g -> 80 g con il latte in proporzione (il rapporto 1:2
+   resta, altrimenti non viene cremosa).
+   Scelta di Simone la fascia del taglio: mattina e non sera, perche' l'avena serale fa parte
+   di un sonno che funziona (7h50, punteggio 81) e non si tocca cio' che va bene. A colazione
+   restano comunque 78 g di carboidrati fra uova, banana e avena.
+   Giornata risultante: 2.129 / 141,7 / 237 / 64,5 — stesse calorie della settimana senza
+   olio, quindi il deficit non cambia e la soglia della verifica del 29/11 resta 84,90. */
+function migraOlioAvena(){
+  if(DB.olioAvena) return;
+  const v = ((DB.pianoFisso && DB.pianoFisso["colazione"]) || [])
+    .find(x => x && x.id === "avena-colazione");
+  if(v){
+    v.l = "Avena overnight (80g + 160ml latte)";
+    v.kcalU = 376; v.proU = 16; v.carbU = 55.7; v.fatU = 8.2;
+    v.costoU = 0.40; v.customized = true;
+  }
+  const a = voceDispensa("avena"); if(a && Number(a.consumo) === 160) a.consumo = 140;
+  const l = voceDispensa("latte"); if(l && Number(l.consumo) === 320) l.consumo = 280;
+  if(Array.isArray(DB.dispensa) && !DB.dispensa.some(x => x && x.id === "olio")){
+    const def = DEFAULT_DISPENSA.find(x => x.id === "olio");
+    if(def) DB.dispensa.push(Object.assign({stock:0}, def));
+  }
+  DB.olioAvena = true;
+  saveDB();
+}
 function migraPiattiRotazione(){
   if(!Array.isArray(DB.foodLibrary)) return;
   let cambiato = false;
