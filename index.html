@@ -297,22 +297,85 @@
   .photocell .pdate{position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.65);color:#fff;padding:2px 5px;border-radius:5px;}
   .photocell .pdel{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:none;
     background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:24px;padding:0;text-align:center;}
+
+  /* v56 - home e formazione */
+  body.senzanav{padding-bottom:24px;}
+  .homeback{display:inline-flex;align-items:center;gap:3px;background:none;border:none;padding:2px 0 6px;
+    color:var(--gold);font-size:12.5px;font-weight:600;font-family:var(--font-display);cursor:pointer;}
+  .homecard{display:block;width:100%;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;
+    background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;}
+  .homecard.oro{border-color:var(--gold);}
+  .homecard:active{transform:scale(.985);}
+  .hc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .hc-ico{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--card2);border:1px solid var(--gold-dim);
+    display:flex;align-items:center;justify-content:center;color:var(--gold-light);}
+  .hc-ico.oro{background:var(--gold-dim);}
+  .hc-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .hc-tt b{font-family:var(--font-display);font-size:19px;}
+  .hc-tt span{font-size:12px;color:var(--muted);}
+  .hc-arr{color:var(--muted);display:flex;}
+  .hc-stat{background:var(--card2);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;}
+  .hc-stat span{font-size:11px;color:var(--muted);}
+  .hc-stat b{font-size:16px;}
+  .hc-alert{display:flex;align-items:center;gap:8px;margin-top:12px;background:rgba(217,119,6,.14);border:1px solid var(--amber);
+    border-radius:10px;padding:9px 12px;font-size:12.5px;color:#FBBF24;font-weight:600;}
+  .hc-alert i{width:7px;height:7px;border-radius:50%;background:var(--amber-light);flex:0 0 auto;}
+  .pill.oro{background:var(--gold-dim);color:var(--gold-light);}
+  .fseg{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:12px;}
+  .fseg button{flex:1;min-width:0;min-height:40px;border:none;border-radius:9px;background:transparent;color:var(--muted);
+    font-size:12.5px;font-weight:600;font-family:inherit;padding:6px 4px;}
+  .fseg button.on{background:var(--gold-dim);color:var(--gold-light);}
+  .f-tit{background:none;border:none;padding:0;text-align:left;color:var(--text);font-family:var(--font-display);
+    font-size:15.5px;font-weight:700;line-height:1.3;cursor:pointer;}
+  .f-sr{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px;}
+  .f-sr b{color:var(--gold);font-weight:600;}
+  .f-q{font-size:13px;font-weight:600;margin:14px 0 8px;}
+  .fbtn{min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);
+    font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .fbtn.on{background:var(--gold-metal);border-color:var(--gold-edge);color:#17140A;font-weight:700;}
+  .fbtn.verde{border-color:var(--green);background:rgba(22,163,74,.12);color:#4ADE80;}
+  .fcon{cursor:pointer;}
+  .fcon b{font-size:14.5px;line-height:1.3;}
+  .fmeta{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--gold-light);}
+  .fsub{display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+  .fico{color:var(--gold);display:flex;}
+  .fchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--card2);
+    color:var(--text);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .fchip.on{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-light);}
+  .fchip.nuova{border-style:dashed;background:transparent;color:var(--muted);}
+  .fnuovafonte{background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;}
+  label.f.oro{color:var(--gold);}
+  .fprog{display:flex;gap:6px;}
+  .fprog i{flex:1;height:8px;border-radius:4px;}
+  .flbl{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+  .ftxt{font-size:14px;line-height:1.5;}
+  .fsep{height:1px;background:var(--border);margin:12px 0;}
+  .fckrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;}
+  .fckrow:last-child{border-bottom:none;}
+  .fckrow .d{width:40px;flex:0 0 40px;color:var(--muted);}
+  .fckrow .t{flex:1;min-width:0;color:var(--muted);font-size:12.5px;}
 </style>
 </head>
 <body>
 <header class="top">
+  <button class="homeback" id="homeBack" onclick="vaiAArea('home')" style="display:none;">‹ Home</button>
   <h1><span id="headerTitle">Hustler Fitness</span></h1>
-  <div class="tagline">Performance · Composizione corporea · Vendita</div>
+  <div class="tagline" id="headerTagline">Performance · Composizione corporea · Vendita</div>
   <div class="sub" id="headerSub">—</div>
 </header>
 <main id="app"></main>
-<nav class="tabs">
+<nav class="tabs" id="navPalestra">
   <button data-tab="oggi" class="active">Oggi</button>
   <button data-tab="pasti">Pasti</button>
   <button data-tab="allenamento">Palestra</button>
   <button data-tab="dispensa">Dispensa</button>
   <button data-tab="progressi">Progressi</button>
   <button data-tab="impostazioni">Setting</button>
+</nav>
+<nav class="tabs" id="navFormazione" style="display:none;">
+  <button data-tab="foggi">Oggi</button>
+  <button data-tab="fconcetti">Concetti</button>
+  <button data-tab="fnuovo">Nuovo</button>
 </nav>
 <div class="resttimer" id="restTimer">
   <div class="t">0:00</div>
@@ -349,7 +412,7 @@ function applicaAggiornamento(){
 }
 
 /* ============================= DATA LAYER ============================= */
-const APP_VERSION = "v53";
+const APP_VERSION = "v56";
 const STORE_KEY = "hustlerDB_v1";
 const IT_DAYS = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
 const IT_DAYS_SHORT = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
@@ -860,6 +923,7 @@ function defaultDB(){
     exNote: {}, // v21 - note fisse per esercizio {k:{txt, links:[{u,t}]}}. FUORI da exdb: la migrazione della scheda non le tocca.
     exdbVersion: 0, // 0 = scheda da migrare. La migrazione lo porta a 3 dopo aver sostituito exdb.
     pianoVersion: 0, // 0 = piano fisso e target da migrare. Stesso schema di exdbVersion: default 0, confronto "minore di".
+    formazione: {fonti:[], concetti:[], checkin:{}}, // v56 - area Formazione
   };
 }
 
@@ -886,6 +950,7 @@ migraPiattiRotazione();
 migraOlioAvena();
 correggiPastiSenzaOlio();
 reconcileExdbShape();
+migraFormazione();
 function loadDB(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
@@ -1793,6 +1858,7 @@ function lastWorkoutFor(exKey, beforeDate){
 
 /* ============================= STATE ============================= */
 let currentTab = "oggi";
+let currentArea = "home"; // v56 - home | palestra | formazione
 let selDate = todayStr(); // for Pasti/Allenamento tabs
 let barcodeResult = null; // {barcode,name,kcal100,pro100,carb100,fat100,grams}
 let scannerStream = null;
@@ -1934,12 +2000,500 @@ function addBarcodeFood(){
   saveDB(); toast("Aggiunto dal barcode"); render();
 }
 
+/* ============================= v56 - HOME E FORMAZIONE =============================
+   L'app ora apre su una home con due aree: Palestra (tutto quello che c'era, identico)
+   e Formazione (concetti da libri e corsi da mettere in pratica).
+   Dati in DB.formazione = {fonti, concetti, checkin}. Viaggiano nello stesso backup.
+   Regole: max 3 concetti in prova; integrato a 5 applicazioni (in parte = 0,5),
+   contate da quando il concetto e' entrato in prova l'ultima volta; ripasso a 7, 21
+   e 60 giorni dall'integrazione.
+   Nota: niente const di modulo usate dalle migrazioni (zona morta temporale).
+=================================================================================== */
+function fCost(){ return {maxProva:3, soglia:5, ripassi:[7,21,60]}; }
+function fDB(){
+  if(!DB.formazione || typeof DB.formazione !== "object") DB.formazione = {};
+  const F = DB.formazione;
+  if(!Array.isArray(F.fonti)) F.fonti = [];
+  if(!Array.isArray(F.concetti)) F.concetti = [];
+  if(!F.checkin || typeof F.checkin !== "object") F.checkin = {};
+  return F;
+}
+function migraFormazione(){
+  if(DB.formazioneV1) return;
+  const F = fDB();
+  const oggi = todayStr();
+  if(!F.fonti.length){
+    F.fonti.push({id:"dalio", nome:"I principi del successo", autore:"Ray Dalio", tipo:"libro", creato:oggi});
+    F.fonti.push({id:"iu", nome:"Impossible University", autore:"", tipo:"corso", creato:oggi});
+  }
+  if(!F.concetti.length){
+    F.concetti.push({
+      id: uid(), fonteId:"iu", rif:"",
+      titolo:"Il problema non è l'esterno, è il filtro",
+      parole:"Non è la situazione a decidere come sto, ma il filtro con cui la vivo. Il fatto è neutro, la storia ce la metto io.",
+      segnale:"Sento fastidio o frustrazione per qualcosa che non controllo",
+      risposta:"Mi fermo e separo il fatto dalla storia che ci metto sopra",
+      stato:"prova", creato:oggi, inProvaDal:oggi, integratoIl:"", ripassoLiv:0, codaOrd:0,
+      note:[], stati:[{data:oggi, a:"prova"}]
+    });
+  }
+  DB.formazioneV1 = true;
+  saveDB();
+}
+
+/* --------- stato dell'interfaccia --------- */
+var fSeg = "prova";          // filtro della lista concetti
+var fSelId = null;           // concetto aperto nella scheda
+var fModId = null;           // concetto in modifica nel form
+var fBozza = null;           // testo del form, sopravvive ai render
+var fNuovaFonte = false;     // mini-form "nuova fonte" aperto
+var fGiornoCk = "oggi";      // check-in di oggi o di ieri
+
+function fConcetto(id){ return fDB().concetti.find(c=>c.id===id); }
+function fFonte(id){ return fDB().fonti.find(f=>f.id===id); }
+function fInProva(){ return fDB().concetti.filter(c=>c.stato==="prova"); }
+function fInCoda(){ return fDB().concetti.filter(c=>c.stato==="coda").sort((a,b)=>(a.codaOrd||0)-(b.codaOrd||0)); }
+function fIntegrati(){ return fDB().concetti.filter(c=>c.stato==="integrato"); }
+function fCambiaStato(c, a){
+  if(!Array.isArray(c.stati)) c.stati = [];
+  c.stati.push({data:todayStr(), da:c.stato, a});
+  c.stato = a;
+}
+function fPunti(c){
+  const F = fDB(); let p = 0;
+  Object.keys(F.checkin).forEach(d=>{
+    if(c.inProvaDal && d < c.inProvaDal) return;
+    const r = F.checkin[d] && F.checkin[d][c.id];
+    if(!r || r.cap !== "si") return;
+    if(r.app === "si") p += 1; else if(r.app === "parz") p += 0.5;
+  });
+  return p;
+}
+function fNum(n){ return String(n).replace(".", ","); }
+function fRipassoDovuto(c, oggi){
+  if(c.stato !== "integrato" || !c.integratoIl) return null;
+  const R = fCost().ripassi;
+  const liv = Number(c.ripassoLiv)||0;
+  if(liv >= R.length) return null;
+  const due = addDays(c.integratoIl, R[liv]);
+  return due <= oggi ? due : null;
+}
+function fProssimoRipasso(c){
+  const R = fCost().ripassi;
+  const liv = Number(c.ripassoLiv)||0;
+  if(c.stato !== "integrato" || !c.integratoIl || liv >= R.length) return null;
+  return addDays(c.integratoIl, R[liv]);
+}
+function fDaRipassare(){ const o = todayStr(); return fIntegrati().filter(c=>fRipassoDovuto(c, o)); }
+function fCheckinMancanti(data){
+  const ck = fDB().checkin[data] || {};
+  return fInProva().filter(c=>{ const r = ck[c.id]; return !r || !r.cap || (r.cap==="si" && !r.app); });
+}
+function fDataCk(){ return fGiornoCk === "ieri" ? addDays(todayStr(), -1) : todayStr(); }
+function fDataBreve(d){ const x = new Date(d+"T12:00:00"); return x.getDate()+"/"+(x.getMonth()+1); }
+
+/* --------- azioni --------- */
+function fSetCap(id, v){
+  const F = fDB(); const d = fDataCk();
+  F.checkin[d] = F.checkin[d] || {};
+  const r = F.checkin[d][id] || {};
+  r.cap = v;
+  if(v === "no"){ delete r.app; }
+  F.checkin[d][id] = r;
+  saveDB(); render();
+}
+function fSetApp(id, v){
+  const F = fDB(); const d = fDataCk();
+  F.checkin[d] = F.checkin[d] || {};
+  const r = F.checkin[d][id] || {cap:"si"};
+  r.cap = "si"; r.app = v;
+  F.checkin[d][id] = r;
+  const c = fConcetto(id);
+  if(c && c.stato === "prova" && fPunti(c) >= fCost().soglia){
+    fCambiaStato(c, "integrato");
+    c.integratoIl = d; c.ripassoLiv = 0;
+    toast("Integrato! Ora torna solo nei ripassi");
+  }
+  saveDB(); render();
+}
+function fSetRiga(id, txt){
+  const F = fDB(); const d = fDataCk();
+  F.checkin[d] = F.checkin[d] || {};
+  const r = F.checkin[d][id] || {};
+  r.txt = String(txt||"").trim();
+  F.checkin[d][id] = r;
+  saveDB();
+}
+function fRipassoOk(id){
+  const c = fConcetto(id); if(!c) return;
+  c.ripassoLiv = (Number(c.ripassoLiv)||0) + 1;
+  c.ultimoRipasso = todayStr();
+  saveDB();
+  const p = fProssimoRipasso(c);
+  toast(p ? "Prossimo ripasso il " + fDataBreve(p) : "Ripassi finiti: è tuo");
+  render();
+}
+function fMettiInProva(id){
+  const c = fConcetto(id); if(!c) return;
+  if(fInProva().length >= fCost().maxProva){ toast("In prova sei già a " + fCost().maxProva); return; }
+  fCambiaStato(c, "prova");
+  c.inProvaDal = todayStr(); c.integratoIl = ""; c.ripassoLiv = 0;
+  saveDB(); toast("In prova da oggi"); render();
+}
+function fTornaInProva(id){
+  const c = fConcetto(id); if(!c) return;
+  c.integratoIl = ""; c.ripassoLiv = 0;
+  if(fInProva().length >= fCost().maxProva){
+    const min = fInCoda().reduce((m,x)=>Math.min(m, Number(x.codaOrd)||0), 0);
+    fCambiaStato(c, "coda"); c.codaOrd = min - 1;
+    saveDB(); toast("In prova sei a " + fCost().maxProva + ": è in cima alla coda"); render(); return;
+  }
+  fCambiaStato(c, "prova"); c.inProvaDal = todayStr();
+  saveDB(); toast("Di nuovo in prova, il conteggio riparte"); render();
+}
+function fRimettiInCoda(id){
+  const c = fConcetto(id); if(!c) return;
+  fCambiaStato(c, "coda"); c.codaOrd = Date.now();
+  saveDB(); toast("Rimesso in coda"); render();
+}
+function fElimina(id){
+  const c = fConcetto(id); if(!c) return;
+  if(!confirm('Eliminare "' + c.titolo + '"? Spariscono anche le sue note e i suoi check-in. Non si può annullare.')) return;
+  const F = fDB();
+  F.concetti = F.concetti.filter(x=>x.id!==id);
+  Object.keys(F.checkin).forEach(d=>{ if(F.checkin[d][id]){ delete F.checkin[d][id]; if(!Object.keys(F.checkin[d]).length) delete F.checkin[d]; } });
+  saveDB(); fSelId = null; toast("Eliminato"); vaiATab("fconcetti");
+}
+function fAggiungiNota(id){
+  const el = document.getElementById("fNotaNuova");
+  const txt = el ? el.value.trim() : "";
+  if(!txt){ toast("Scrivi la nota prima"); return; }
+  const c = fConcetto(id); if(!c) return;
+  if(!Array.isArray(c.note)) c.note = [];
+  c.note.push({data:todayStr(), txt});
+  saveDB(); toast("Nota salvata"); render();
+}
+function fEliminaNota(id, i){
+  const c = fConcetto(id); if(!c || !c.note || !c.note[i]) return;
+  if(!confirm("Eliminare questa nota?")) return;
+  c.note.splice(i,1); saveDB(); render();
+}
+function fApriScheda(id){ fSelId = id; vaiATab("fscheda"); }
+function fApriNuovo(){
+  fModId = null; fNuovaFonte = false;
+  fBozza = {fonteId:(fDB().fonti[0]||{}).id||"", rif:"", titolo:"", parole:"", segnale:"", risposta:""};
+  vaiATab("fnuovo");
+}
+function fApriModifica(id){
+  const c = fConcetto(id); if(!c) return;
+  fModId = id; fNuovaFonte = false;
+  fBozza = {fonteId:c.fonteId||"", rif:c.rif||"", titolo:c.titolo||"", parole:c.parole||"", segnale:c.segnale||"", risposta:c.risposta||""};
+  vaiATab("fnuovo");
+}
+function fBozzaSet(k, v){ if(!fBozza) fBozza = {}; fBozza[k] = v; }
+function fScegliFonte(id){ fBozzaSet("fonteId", id); render(); }
+function fToggleNuovaFonte(){ fNuovaFonte = !fNuovaFonte; render(); }
+function fSalvaFonte(){
+  const nome = (document.getElementById("fFonteNome")||{}).value || "";
+  const tipo = (document.getElementById("fFonteTipo")||{}).value || "libro";
+  const autore = (document.getElementById("fFonteAutore")||{}).value || "";
+  if(!nome.trim()){ toast("Scrivi il nome della fonte"); return; }
+  const f = {id:uid(), nome:nome.trim(), autore:autore.trim(), tipo, creato:todayStr()};
+  fDB().fonti.push(f);
+  fBozzaSet("fonteId", f.id); fNuovaFonte = false;
+  saveDB(); toast("Fonte aggiunta"); render();
+}
+function fSalvaConcetto(dest){
+  const b = fBozza || {};
+  const titolo = (b.titolo||"").trim(), segnale = (b.segnale||"").trim(), risposta = (b.risposta||"").trim();
+  if(!titolo){ toast("Manca il titolo"); return; }
+  if(!segnale || !risposta){ toast("Senza segnale e risposta non si salva"); return; }
+  const F = fDB();
+  if(fModId){
+    const c = fConcetto(fModId); if(!c) return;
+    c.fonteId = b.fonteId||""; c.rif = (b.rif||"").trim(); c.titolo = titolo;
+    c.parole = (b.parole||"").trim(); c.segnale = segnale; c.risposta = risposta;
+    saveDB(); toast("Concetto aggiornato");
+    const id = fModId; fModId = null; fBozza = null; fSelId = id; vaiATab("fscheda"); return;
+  }
+  const oggi = todayStr();
+  let stato = dest === "prova" ? "prova" : "coda";
+  if(stato === "prova" && fInProva().length >= fCost().maxProva) stato = "coda";
+  const c = {id:uid(), fonteId:b.fonteId||"", rif:(b.rif||"").trim(), titolo, parole:(b.parole||"").trim(),
+    segnale, risposta, stato, creato:oggi, inProvaDal: stato==="prova" ? oggi : "", integratoIl:"",
+    ripassoLiv:0, codaOrd:Date.now(), note:[], stati:[{data:oggi, a:stato}]};
+  F.concetti.push(c);
+  saveDB();
+  toast(stato === "prova" ? "In prova da oggi" : "Messo in coda");
+  fBozza = null; fSelId = c.id; vaiATab("fscheda");
+}
+
+/* --------- render --------- */
+function fIcona(n){
+  const P = {
+    peso:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
+    libro:'<path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5zM20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/>',
+    corso:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/>',
+    freccia:'<path d="M9 6l6 6-6 6"/>'
+  };
+  return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n]||"") + '</svg>';
+}
+function renderHome(app){
+  document.getElementById("headerTitle").textContent = "Hustler";
+  document.getElementById("headerSub").textContent = niceDate(todayStr());
+  const t = todayStr();
+  const tot = dayTotals(t);
+  const da = addDays(t, -6);
+  const pesi = (DB.pesoLog||[]).filter(p=>p.date>=da && p.date<=t && typeof p.kg === "number");
+  const pesoTxt = pesi.length ? fNum(round1(pesi.reduce((s,p)=>s+p.kg,0)/pesi.length)) + " kg" : "—";
+  const nProva = fInProva().length, nRip = fDaRipassare().length;
+  const manca = fCheckinMancanti(t).length;
+  app.innerHTML = `
+    <button class="homecard" onclick="vaiAArea('palestra')">
+      <div class="hc-top"><span class="hc-ico">${fIcona("peso")}</span>
+        <span class="hc-tt"><b>Palestra</b><span>Oggi · Pasti · Allenamento · Dispensa · Progressi</span></span>
+        <span class="hc-arr">${fIcona("freccia")}</span></div>
+      <div class="grid2">
+        <div class="hc-stat"><span>Peso medio 7 giorni</span><b>${pesoTxt}</b></div>
+        <div class="hc-stat"><span>Oggi</span><b>${Math.round(tot.kcal).toLocaleString("it-IT")} / ${Number(DB.targets.kcal).toLocaleString("it-IT")}</b></div>
+      </div>
+    </button>
+    <button class="homecard oro" onclick="vaiAArea('formazione')">
+      <div class="hc-top"><span class="hc-ico oro">${fIcona("libro")}</span>
+        <span class="hc-tt"><b>Formazione</b><span>Concetti · Check-in · Ripassi · Fonti</span></span>
+        <span class="hc-arr">${fIcona("freccia")}</span></div>
+      <div class="grid2">
+        <div class="hc-stat"><span>In prova</span><b>${nProva} / ${fCost().maxProva}</b></div>
+        <div class="hc-stat"><span>Da ripassare</span><b>${nRip ? nRip + " oggi" : "nessuno"}</b></div>
+      </div>
+      ${manca ? `<div class="hc-alert"><i></i>Check-in di stasera da fare</div>` : ""}
+    </button>`;
+}
+function renderFormazione(app){
+  document.getElementById("headerTitle").textContent = "Formazione";
+  document.getElementById("headerSub").textContent = niceDate(todayStr());
+  fDB();
+  if(currentTab === "fconcetti") return renderFConcetti(app);
+  if(currentTab === "fnuovo") return renderFNuovo(app);
+  if(currentTab === "fscheda") return renderFScheda(app);
+  return renderFOggi(app);
+}
+function fRigaRisposta(c){
+  return `<div class="f-sr"><b>Segnale</b> · ${escH(c.segnale)}</div><div class="f-sr"><b>Risposta</b> · ${escH(c.risposta)}</div>`;
+}
+function fScelta(label, on, onclick){
+  return `<button class="fbtn${on ? " on" : ""}" onclick="${onclick}">${label}</button>`;
+}
+function renderFOggi(app){
+  const F = fDB();
+  const d = fDataCk();
+  const ck = F.checkin[d] || {};
+  // in lista: i concetti in prova, piu' quelli che hanno gia' un check-in quel giorno
+  // (cosi' un concetto appena integrato non sparisce mentre scrivi la riga)
+  const lista = F.concetti.filter(c=>c.stato==="prova" || ck[c.id]);
+  const fatti = lista.filter(c=>{ const r = ck[c.id]; return r && (r.cap==="no" || (r.cap==="si" && r.app)); }).length;
+  let h = `<div class="fseg">
+      ${["oggi","ieri"].map(g=>`<button class="${fGiornoCk===g?"on":""}" onclick="fGiornoCk='${g}';render()">${g==="oggi"?"Stasera":"Ieri (se l'hai saltato)"}</button>`).join("")}
+    </div>
+    <div class="row between" style="margin:4px 2px 10px;"><h3 class="section" style="margin:0;">Check-in ${fGiornoCk==="oggi"?"di stasera":"di ieri"}</h3>
+      <span style="font-size:12px;color:var(--muted);">${lista.length ? fatti + " di " + lista.length + " fatti" : ""}</span></div>`;
+  if(!lista.length){
+    h += `<div class="card" style="font-size:13.5px;line-height:1.5;">Nessun concetto in prova.<br><span style="color:var(--muted);">Dopo la lettura aggiungi quello che vuoi mettere in pratica.</span>
+      <button class="btn primary block" style="margin-top:12px;" onclick="fApriNuovo()">Nuovo concetto</button></div>`;
+  }
+  lista.forEach(c=>{
+    const r = ck[c.id] || {};
+    const p = fPunti(c);
+    h += `<div class="card fck">
+      <div class="row between" style="align-items:flex-start;gap:10px;">
+        <button class="f-tit" onclick="fApriScheda('${c.id}')">${escH(c.titolo)}</button>
+        <span class="pill ${c.stato==="integrato"?"ok":"oro"}">${c.stato==="integrato" ? "Integrato" : fNum(p) + "/" + fCost().soglia}</span>
+      </div>
+      ${fRigaRisposta(c)}
+      <div class="f-q">${fGiornoCk==="oggi"?"È capitato oggi?":"È capitato ieri?"}</div>
+      <div class="grid2">${fScelta("Sì", r.cap==="si", `fSetCap('${c.id}','si')`)}${fScelta("No", r.cap==="no", `fSetCap('${c.id}','no')`)}</div>
+      ${r.cap==="si" ? `
+        <div class="f-q">L'hai applicato?</div>
+        <div class="grid3">${fScelta("Sì", r.app==="si", `fSetApp('${c.id}','si')`)}${fScelta("In parte", r.app==="parz", `fSetApp('${c.id}','parz')`)}${fScelta("No", r.app==="no", `fSetApp('${c.id}','no')`)}</div>
+        <label class="f" style="margin-top:12px;">Una riga: cosa è successo</label>
+        <textarea rows="2" placeholder="Facoltativa" onchange="fSetRiga('${c.id}', this.value)">${escH(r.txt||"")}</textarea>` : ""}
+    </div>`;
+  });
+  const liberi = fCost().maxProva - fInProva().length;
+  if(liberi > 0 && fInCoda().length && lista.length){
+    h += `<div class="banner warn">C'è ${liberi===1?"un posto libero":liberi+" posti liberi"} in prova e hai ${fInCoda().length} ${fInCoda().length===1?"concetto":"concetti"} in coda.
+      <button class="btn small" style="margin-top:8px;display:block;" onclick="fSeg='coda';vaiATab('fconcetti')">Scegli dalla coda</button></div>`;
+  }
+  const rip = fDaRipassare();
+  if(rip.length){
+    h += `<h3 class="section">Ripasso di oggi</h3>`;
+    rip.forEach(c=>{
+      const liv = Number(c.ripassoLiv)||0, R = fCost().ripassi;
+      h += `<div class="card">
+        <div class="row between" style="align-items:flex-start;gap:10px;"><button class="f-tit" onclick="fApriScheda('${c.id}')">${escH(c.titolo)}</button><span class="pill ok">Integrato</span></div>
+        ${fRigaRisposta(c)}
+        <div style="font-size:11.5px;color:var(--muted);margin:8px 0 10px;">Ripasso a ${R[liv]} giorni${R[liv+1] ? " · prossimo a " + R[liv+1] : " · è l'ultimo"}</div>
+        <div class="grid2"><button class="fbtn verde" onclick="fRipassoOk('${c.id}')">Lo uso ancora</button><button class="fbtn" onclick="fTornaInProva('${c.id}')">Torna in prova</button></div>
+      </div>`;
+    });
+  }
+  app.innerHTML = h;
+}
+function renderFConcetti(app){
+  const F = fDB();
+  const seg = {prova:fInProva(), coda:fInCoda(), integrati:fIntegrati()};
+  const etich = {prova:"In prova " + seg.prova.length + "/" + fCost().maxProva, coda:"In coda " + seg.coda.length, integrati:"Integrati " + seg.integrati.length};
+  if(!seg[fSeg]) fSeg = "prova";
+  const liberi = fCost().maxProva - seg.prova.length;
+  let h = `<div class="fseg">${Object.keys(etich).map(k=>`<button class="${fSeg===k?"on":""}" onclick="fSeg='${k}';render()">${etich[k]}</button>`).join("")}</div>`;
+  if(!seg[fSeg].length){
+    h += `<div class="card" style="font-size:13px;color:var(--muted);">${fSeg==="prova"?"Nessun concetto in prova.":fSeg==="coda"?"La coda è vuota.":"Ancora nessun concetto integrato."}</div>`;
+  }
+  seg[fSeg].forEach(c=>{
+    const f = fFonte(c.fonteId);
+    let meta = "";
+    if(c.stato==="prova") meta = fNum(fPunti(c)) + "/" + fCost().soglia;
+    else if(c.stato==="integrato"){ const p = fProssimoRipasso(c); meta = fRipassoDovuto(c, todayStr()) ? "ripasso oggi" : (p ? "ripasso " + fDataBreve(p) : "ripassi finiti"); }
+    h += `<div class="card fcon" onclick="fApriScheda('${c.id}')">
+      <div class="row between" style="align-items:flex-start;gap:10px;"><b>${escH(c.titolo)}</b><span class="fmeta">${meta}</span></div>
+      <span class="fsub">${escH(f ? f.nome : "Senza fonte")}${c.rif ? " · " + escH(c.rif) : ""}</span>
+      ${c.stato==="coda" && liberi>0 ? `<button class="btn small" style="margin-top:10px;" onclick="event.stopPropagation();fMettiInProva('${c.id}')">Metti in prova</button>` : ""}
+    </div>`;
+  });
+  h += `<h3 class="section">Fonti</h3><div class="card" style="padding:4px 14px;">`;
+  if(!F.fonti.length) h += `<div style="padding:10px 0;font-size:13px;color:var(--muted);">Nessuna fonte.</div>`;
+  F.fonti.forEach(f=>{
+    const n = F.concetti.filter(c=>c.fonteId===f.id).length;
+    h += `<div class="disprow"><span class="fico">${fIcona(f.tipo==="corso"?"corso":"libro")}</span>
+      <div class="nm"><b>${escH(f.nome)}</b><span>${escH([f.autore, f.tipo==="corso"?"corso":"libro"].filter(Boolean).join(" · "))}</span></div>
+      <span style="font-size:12px;color:var(--muted);">${n} ${n===1?"concetto":"concetti"}</span></div>`;
+  });
+  h += `</div>
+    <button class="btn block" style="margin-top:4px;" onclick="exportData()">Esporta tutto lo storico</button>
+    <div style="font-size:11.5px;color:var(--muted);margin:6px 2px 0;line-height:1.4;">È lo stesso backup di Setting: dentro ci sono sia la palestra sia la formazione.</div>`;
+  app.innerHTML = h;
+}
+function renderFNuovo(app){
+  const F = fDB();
+  if(!fBozza){ fBozza = {fonteId:(F.fonti[0]||{}).id||"", rif:"", titolo:"", parole:"", segnale:"", risposta:""}; }
+  const b = fBozza;
+  const pieno = fInProva().length >= fCost().maxProva;
+  let h = `<div class="card">
+    <label class="f">Fonte</label>
+    <div class="row wrap" style="margin-bottom:8px;">
+      ${F.fonti.map(f=>`<button class="fchip${b.fonteId===f.id?" on":""}" onclick="fScegliFonte('${f.id}')">${escH(f.nome)}</button>`).join("")}
+      <button class="fchip nuova" onclick="fToggleNuovaFonte()">${fNuovaFonte ? "Annulla" : "+ Nuova fonte"}</button>
+    </div>
+    ${fNuovaFonte ? `<div class="fnuovafonte">
+      <div class="field"><label class="f">Nome</label><input id="fFonteNome" placeholder="Titolo del libro o del corso"></div>
+      <div class="grid2 field"><div><label class="f">Autore</label><input id="fFonteAutore" placeholder="Facoltativo"></div>
+        <div><label class="f">Tipo</label><select id="fFonteTipo"><option value="libro">Libro</option><option value="corso">Corso</option></select></div></div>
+      <button class="btn small primary" onclick="fSalvaFonte()">Aggiungi fonte</button></div>` : ""}
+    <input value="${escH(b.rif)}" oninput="fBozzaSet('rif', this.value)" placeholder="Pagina, capitolo o modulo (facoltativo)" aria-label="Pagina, capitolo o modulo">
+  </div>
+  <div class="card">
+    <div class="field"><label class="f">Titolo</label><input value="${escH(b.titolo)}" oninput="fBozzaSet('titolo', this.value)" placeholder="Il concetto in poche parole"></div>
+    <div class="field" style="margin:0;"><label class="f">Con parole mie · massimo due righe</label><textarea rows="2" oninput="fBozzaSet('parole', this.value)">${escH(b.parole)}</textarea></div>
+  </div>
+  <div class="card" style="border-color:var(--gold-dim);">
+    <div class="field"><label class="f oro">Segnale · cosa sento quando deve scattare</label><textarea rows="2" oninput="fBozzaSet('segnale', this.value)" placeholder="Es. sento fastidio per qualcosa che non controllo">${escH(b.segnale)}</textarea></div>
+    <div class="field"><label class="f oro">Risposta · cosa faccio</label><textarea rows="2" oninput="fBozzaSet('risposta', this.value)" placeholder="Es. separo il fatto dalla storia che ci metto sopra">${escH(b.risposta)}</textarea></div>
+    <div style="font-size:11.5px;color:var(--muted);">Senza segnale e risposta il concetto non si salva.</div>
+  </div>`;
+  if(fModId){
+    h += `<div class="grid2"><button class="btn" onclick="fModId=null;fBozza=null;fSelId='${fModId}';vaiATab('fscheda')">Annulla</button><button class="btn primary" onclick="fSalvaConcetto()">Salva modifiche</button></div>`;
+  } else {
+    h += `<div style="font-size:12px;color:var(--muted);text-align:center;margin:2px 0 8px;">In prova: ${fInProva().length} di ${fCost().maxProva}${pieno ? " · posti pieni, va in coda" : " · c'è posto"}</div>
+      <div class="grid2"><button class="btn" onclick="fSalvaConcetto('coda')">Metti in coda</button>
+      ${pieno ? `<button class="btn" disabled style="opacity:.5;">Metti in prova</button>` : `<button class="btn primary" onclick="fSalvaConcetto('prova')">Metti in prova</button>`}</div>`;
+  }
+  app.innerHTML = h;
+}
+function renderFScheda(app){
+  const F = fDB();
+  const c = fConcetto(fSelId);
+  if(!c){ fSelId = null; return renderFConcetti(app); }
+  const f = fFonte(c.fonteId);
+  const statoTxt = {prova:"In prova", coda:"In coda", integrato:"Integrato"}[c.stato] || c.stato;
+  const statoCls = {prova:"oro", coda:"muted", integrato:"ok"}[c.stato] || "muted";
+  const S = fCost().soglia;
+  let h = `<div class="card">
+    <div style="font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;margin-bottom:8px;">${escH(c.titolo)}</div>
+    <div class="row wrap" style="gap:8px;"><span class="pill ${statoCls}">${statoTxt}</span>
+      <span style="font-size:12.5px;color:var(--muted);">${escH(f ? f.nome : "Senza fonte")}${c.rif ? " · " + escH(c.rif) : ""} · dal ${fDataBreve(c.creato)}</span></div>`;
+  if(c.stato === "prova"){
+    const p = fPunti(c);
+    let segs = "";
+    for(let i=0;i<S;i++){
+      const fill = Math.max(0, Math.min(1, p - i));
+      segs += `<i style="background:${fill>=1?"var(--gold)":fill>0?"linear-gradient(90deg,var(--gold) 50%,var(--border) 50%)":"var(--border)"}"></i>`;
+    }
+    h += `<div class="row between" style="font-size:12.5px;margin:14px 0 6px;"><span style="color:var(--muted);">Applicazioni riuscite</span><b style="color:var(--gold-light);">${fNum(p)} di ${S} per integrarlo</b></div><div class="fprog">${segs}</div>`;
+  } else if(c.stato === "integrato"){
+    const p = fProssimoRipasso(c);
+    h += `<div style="font-size:12.5px;color:var(--muted);margin-top:12px;">Integrato il ${fDataBreve(c.integratoIl)} · ${p ? "prossimo ripasso il " + fDataBreve(p) : "ripassi finiti"}</div>`;
+  }
+  h += `</div>
+  <div class="card">
+    ${c.parole ? `<div class="flbl">Con parole mie</div><div class="ftxt">${escH(c.parole)}</div><div class="fsep"></div>` : ""}
+    <div class="flbl">Segnale · cosa sento</div><div class="ftxt">${escH(c.segnale)}</div>
+    <div class="flbl" style="margin-top:12px;">Risposta · cosa faccio</div><div class="ftxt">${escH(c.risposta)}</div>
+  </div>
+  <h3 class="section">Check-in</h3>`;
+  const date = Object.keys(F.checkin).filter(d=>F.checkin[d][c.id]).sort().reverse();
+  if(!date.length) h += `<div class="card" style="font-size:13px;color:var(--muted);">Ancora nessun check-in.</div>`;
+  else {
+    h += `<div class="card" style="padding:2px 14px;">`;
+    date.forEach(d=>{
+      const r = F.checkin[d][c.id];
+      let pill = `<span class="pill muted">Non capitato</span>`;
+      if(r.cap==="si"){
+        if(r.app==="si") pill = `<span class="pill ok">Sì</span>`;
+        else if(r.app==="parz") pill = `<span class="pill warn">In parte · ½</span>`;
+        else if(r.app==="no") pill = `<span class="pill bad">No</span>`;
+        else pill = `<span class="pill muted">Da completare</span>`;
+      }
+      h += `<div class="fckrow"><span class="d">${fDataBreve(d)}</span>${pill}<span class="t">${escH(r.txt||"")}</span></div>`;
+    });
+    h += `</div>`;
+  }
+  h += `<h3 class="section">Note</h3>`;
+  (c.note||[]).slice().map((n,i)=>({n,i})).reverse().forEach(({n,i})=>{
+    h += `<div class="card"><div class="row between"><span style="font-size:11.5px;color:var(--muted);">${fDataBreve(n.data)}</span>
+      <button class="btn small ghost" style="padding:4px 8px;" onclick="fEliminaNota('${c.id}',${i})" aria-label="Elimina nota">✕</button></div>
+      <div class="ftxt" style="margin-top:4px;white-space:pre-wrap;">${escH(n.txt)}</div></div>`;
+  });
+  h += `<div class="card"><label class="f">Nuova nota</label><textarea id="fNotaNuova" rows="2" placeholder="Cosa hai notato, come lo riscriveresti…"></textarea>
+    <button class="btn small primary" style="margin-top:8px;" onclick="fAggiungiNota('${c.id}')">Aggiungi nota</button></div>
+  <div class="grid2" style="margin-top:4px;">
+    <button class="btn" onclick="fApriModifica('${c.id}')">Riscrivi</button>
+    ${c.stato==="prova" ? `<button class="btn" onclick="fRimettiInCoda('${c.id}')">Rimetti in coda</button>`
+      : c.stato==="coda" ? `<button class="btn${fInProva().length<fCost().maxProva?" primary":""}" onclick="fMettiInProva('${c.id}')">Metti in prova</button>`
+      : `<button class="btn" onclick="fTornaInProva('${c.id}')">Torna in prova</button>`}
+  </div>
+  <button class="btn ghost block" style="margin-top:8px;color:#F87171;" onclick="fElimina('${c.id}')">Elimina concetto</button>`;
+  app.innerHTML = h;
+}
+
 /* ============================= RENDER ROOT ============================= */
 function render(){
+  // v56 - barra, tasto Home e sottotitolo cambiano con l'area
+  const navP = document.getElementById("navPalestra"), navF = document.getElementById("navFormazione");
+  if(navP) navP.style.display = currentArea==="palestra" ? "" : "none";
+  if(navF) navF.style.display = currentArea==="formazione" ? "" : "none";
+  document.body.classList.toggle("senzanav", currentArea==="home");
+  const hb = document.getElementById("homeBack");
+  if(hb) hb.style.display = currentArea==="home" ? "none" : "";
+  const tg = document.getElementById("headerTagline");
+  if(tg) tg.textContent = currentArea==="formazione" ? "Concetti · Check-in · Ripassi"
+    : currentArea==="home" ? "Palestra · Formazione" : "Performance · Composizione corporea · Vendita";
+  const tabAttivo = currentTab==="fscheda" ? "fconcetti" : currentTab;
   document.querySelectorAll("nav.tabs button").forEach(b=>{
-    b.classList.toggle("active", b.dataset.tab===currentTab);
+    b.classList.toggle("active", b.dataset.tab===tabAttivo);
   });
   const app = document.getElementById("app");
+  if(currentArea==="home") return renderHome(app);
+  if(currentArea==="formazione") return renderFormazione(app);
   if(currentTab==="oggi") return renderOggi(app);
   if(currentTab==="pasti") return renderPasti(app);
   if(currentTab==="allenamento") return renderAllenamento(app);
@@ -1953,28 +2507,70 @@ function render(){
    nella cronologia, Indietro chiudeva l'app. Ora ogni tab diverso da "Oggi" e'
    una voce di cronologia: Indietro torna a Oggi, e da Oggi esce. Un pannello di
    sostituzione aperto viene chiuso prima di cambiare tab. */
+function tabBase(area){ return area==="formazione" ? "foggi" : "oggi"; }
+function areaDiTab(tab){ return ["foggi","fconcetti","fnuovo","fscheda"].indexOf(tab)>=0 ? "formazione" : "palestra"; }
+/* v56 - Cronologia a tre livelli: home -> base dell'area -> tab. Indietro da un tab
+   torna alla base dell'area, dalla base torna alla home, dalla home esce. */
 function vaiATab(tab, opts){
   const o = opts || {};
+  currentArea = areaDiTab(tab);
   currentTab = tab;
+  if(tab!=="fnuovo" && fModId){ fModId = null; fBozza = null; } // modifica abbandonata
   if(!o.daPopstate && window.history && history.pushState){
     try{
-      if(tab === "oggi"){
-        if(history.state && history.state.tab && history.state.tab !== "oggi"){ history.back(); return; }
-      } else if(history.state && history.state.tab && history.state.tab !== "oggi"){
-        history.replaceState({tab}, "");
+      const st = history.state || {};
+      const base = tabBase(currentArea);
+      const nellArea = st.area === currentArea;
+      const stato = {area:currentArea, tab, id:(tab==="fscheda" ? fSelId : null)};
+      if(tab === base){
+        if(nellArea && st.tab && st.tab !== base){ history.back(); return; }
+        if(!nellArea) history.pushState(stato, "");
+      } else if(nellArea && st.tab && st.tab !== base){
+        history.replaceState(stato, "");
       } else {
-        history.pushState({tab}, "");
+        if(!nellArea) history.pushState({area:currentArea, tab:base}, "");
+        history.pushState(stato, "");
       }
     }catch(e){}
   }
   render(); window.scrollTo(0,0);
 }
+function vaiAArea(area){
+  if(area === "home"){
+    const st = history.state || {};
+    if(st.area && st.area !== "home"){
+      const n = (st.tab && st.tab !== tabBase(st.area)) ? 2 : 1;
+      try{
+        history.go(-n);
+        // rete di sicurezza: se il popstate non arriva, la home si mostra lo stesso
+        setTimeout(()=>{ if(currentArea !== "home"){ currentArea = "home"; render(); window.scrollTo(0,0); } }, 500);
+        return;
+      }catch(e){}
+    }
+    currentArea = "home"; render(); window.scrollTo(0,0); return;
+  }
+  currentArea = area;
+  currentTab = tabBase(area);
+  try{ history.pushState({area, tab:currentTab}, ""); }catch(e){}
+  render(); window.scrollTo(0,0);
+}
 window.addEventListener("popstate", (ev)=>{
   if(SOST && SOST.slot){ SOST = {slot:null, motivo:null}; }
-  const tab = (ev.state && ev.state.tab) || "oggi";
-  vaiATab(tab, {daPopstate:true});
+  const st = ev.state || {};
+  if(!st.area || st.area === "home"){ currentArea = "home"; render(); window.scrollTo(0,0); return; }
+  if(st.tab === "fscheda" && st.id) fSelId = st.id;
+  currentArea = st.area;
+  currentTab = st.tab || tabBase(st.area);
+  render(); window.scrollTo(0,0);
 });
-try{ if(history.replaceState) history.replaceState({tab:"oggi"}, ""); }catch(e){}
+try{
+  const st0 = history.state;
+  // dopo un ricaricamento resta dove eri; altrimenti si parte dalla home
+  if(st0 && st0.area && st0.area !== "home"){
+    currentArea = st0.area; currentTab = st0.tab || tabBase(st0.area);
+    if(st0.tab === "fscheda" && st0.id) fSelId = st0.id;
+  } else if(history.replaceState) history.replaceState({area:"home"}, "");
+}catch(e){}
 document.querySelectorAll("nav.tabs button").forEach(b=>{
   b.addEventListener("click", ()=>vaiATab(b.dataset.tab));
 });
@@ -4163,6 +4759,7 @@ function controllaCambioGiorno(){
   GIORNO_MOSTRATO = oggi;
   selDate = oggi;
   SOST = {slot:null, motivo:null};
+  fGiornoCk = "oggi";
   render();
   toast("Nuovo giorno: " + niceDate(oggi));
 }
