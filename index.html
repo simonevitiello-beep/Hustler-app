@@ -409,7 +409,7 @@ function applicaAggiornamento(){
 }
 
 /* ============================= DATA LAYER ============================= */
-const APP_VERSION = "v58";
+const APP_VERSION = "v59";
 const STORE_KEY = "hustlerDB_v1";
 const IT_DAYS = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
 const IT_DAYS_SHORT = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
@@ -2175,7 +2175,8 @@ function fIcona(n){
     peso:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
     libro:'<path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5zM20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/>',
     corso:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/>',
-    freccia:'<path d="M9 6l6 6-6 6"/>'
+    freccia:'<path d="M9 6l6 6-6 6"/>',
+    crono:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5M12 2.5V5"/>'
   };
   return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n]||"") + '</svg>';
 }
@@ -2208,7 +2209,12 @@ function renderHome(app){
         <div class="hc-stat"><span>Libri e moduli</span><b>${lib.length}</b></div>
         <div class="hc-stat"><span>Concetti</span><b>${nConc}</b></div>
       </div>
-    </button>`;
+    </button>
+    <a class="homecard" href="https://crono-adh.pages.dev/oggi/" style="text-decoration:none;">
+      <div class="hc-top"><span class="hc-ico">${fIcona("crono")}</span>
+        <span class="hc-tt"><b>Crono</b><span>Oggi · Settimana · Cose da fare · Routine</span></span>
+        <span class="hc-arr">${fIcona("freccia")}</span></div>
+    </a>`;
 }
 function fRigaLink(titolo, sotto, onclick, ico){
   return `<div class="card fcon" onclick="${onclick}">
@@ -2287,7 +2293,7 @@ function render(){
   if(hb) hb.style.display = currentArea==="home" ? "none" : "";
   const tg = document.getElementById("headerTagline");
   if(tg) tg.textContent = currentArea==="formazione" ? "Libri e corsi"
-    : currentArea==="home" ? "Palestra · Formazione" : "Performance · Composizione corporea · Vendita";
+    : currentArea==="home" ? "Palestra · Formazione · Crono" : "Performance · Composizione corporea · Vendita";
   const tabAttivo = currentTab;
   document.querySelectorAll("nav.tabs button").forEach(b=>{
     b.classList.toggle("active", b.dataset.tab===tabAttivo);
